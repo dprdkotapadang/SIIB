@@ -1,0 +1,247 @@
+/* =========================================================
+    SIIB DPRD KOTA PADANG - UI SYSTEM
+   ========================================================= */
+:root{
+    --sidebar-bg:#081b36;
+    --sidebar-bg-2:#0d2b52;
+    --sidebar-hover:#155d96;
+    --primary:#1769aa;
+    --primary-soft:#eaf4fb;
+    --body-bg:#f5f7fb;
+    --text:#172033;
+    --muted:#718096;
+    --border:#e7edf3;
+    --card-radius:16px;
+}
+html{scroll-behavior:smooth}
+body{
+    background:var(--body-bg);
+    color:var(--text);
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    font-size:.92rem;
+}
+a{text-decoration:none}
+button,.btn{transition:all .2s ease}
+.sidebar{
+    min-height:100vh;
+    background:linear-gradient(180deg,var(--sidebar-bg) 0%,var(--sidebar-bg-2) 100%);
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:1050;
+    box-shadow:8px 0 28px rgba(8,27,54,.08);
+}
+.sidebar .nav-link{
+    display:flex;
+    align-items:center;
+    color:#ebeef2;
+    margin-bottom:5px;
+    padding:.72rem .8rem;
+    border-radius:11px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:.84rem;
+    transition:all .2s ease-in-out;
+}
+/* Tambahkan di baris ~250 style.css */
+.sidebar .nav-item .collapse,
+.sidebar .nav-item .dropdown-menu {
+    display: none;
+}
+
+/* Memastikan menu tampil saat di-klik (class show / active) */
+.sidebar .nav-item .collapse.show,
+.sidebar .nav-item.active .dropdown-menu {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.sidebar .nav-link i{width:21px;text-align:center}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active{
+    color:#fff;
+    background:linear-gradient(90deg,rgba(30,119,182,.95),rgba(22,91,147,.75));
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+    transform:translateX(2px);
+}
+.sidebar hr{opacity:.14}
+.sidebar-brand-logo{
+    width:42px;height:42px;object-fit:contain;background:#fff;border-radius:11px;padding:4px;
+}
+.sidebar-user{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:10px;
+}
+main{
+    min-width:0;
+}
+main > .d-flex.border-bottom{
+    border-color:var(--border)!important;
+}
+.card,
+.card-stat{
+    border:1px solid var(--border)!important;
+    border-radius:var(--card-radius)!important;
+    box-shadow:0 6px 20px rgba(15,23,42,.045)!important;
+    overflow:hidden;
+}
+.card-stat{
+    background:#fff;
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+.card-stat:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(15,23,42,.09)!important;
+}
+.card-header{
+    border-bottom:1px solid var(--border)!important;
+}
+.table{
+    --bs-table-bg:transparent;
+    --bs-table-hover-bg:#f8fbfe;
+}
+.table thead th{
+    color:#667085;
+    font-size:.74rem;
+    text-transform:uppercase;
+    letter-spacing:.035em;
+    white-space:nowrap;
+    border-bottom:1px solid var(--border);
+    padding-top:13px;
+    padding-bottom:13px;
+}
+.table tbody td{
+    border-color:#edf1f5;
+    padding-top:12px;
+    padding-bottom:12px;
+}
+.form-control,.form-select{
+    border-color:#dce4ed;
+    border-radius:10px;
+}
+.form-control:focus,.form-select:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(23,105,170,.10);
+}
+.btn-primary{
+    background:var(--primary);
+    border-color:var(--primary);
+}
+.btn-primary:hover{
+    background:#105789;
+    border-color:#105789;
+    transform:translateY(-1px);
+}
+.badge{font-weight:700}
+.alert{border-radius:12px;border:1px solid transparent}
+.modal-content{
+    border:0;
+    border-radius:18px;
+    box-shadow:0 24px 70px rgba(15,23,42,.2);
+}
+.modal-header{border-bottom:1px solid var(--border)}
+.modal-footer{border-top:1px solid var(--border)}
+
+/* =========================================================
+   PERBAIKAN FLYOUT / DROPDOWN SIDEBAR MENU (YANG DIPERBARUI)
+   ========================================================= */
+.flyout-item{
+    position:relative;
+}
+#menuList .nav-link{
+    justify-content:space-between;
+}
+.flyout-toggle .flyout-arrow{
+    transition:transform .2s ease;
+    font-size:.7rem;
+}
+.flyout-item.open .flyout-arrow{
+    transform:rotate(90deg);
+}
+
+/* Diperbaiki dari position:fixed menjadi absolute agar akurat & teksnya jelas */
+.flyout-panel{
+    display:none;
+    position:fixed;
+    top:100%
+    left:50%
+    margin-left:10px;
+    width:245px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:0 14px 35px rgba(15,23,42,.18);
+    padding:8px;
+    z-index:2000;
+}
+.flyout-item.open .flyout-panel{
+    display:block;
+}
+.flyout-panel a{
+    display:flex;
+    align-items:center;
+    color:#1e293b !important; /* Warna teks dibuat gelap pekat agar sangat jelas */
+    padding:10px 12px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:.82rem;
+    font-weight:600;
+    text-decoration:none;
+    transition:background 0.2s, color 0.2s;
+}
+.flyout-panel a:hover{
+    background:#eff7fd;
+    color:var(--primary) !important;
+}
+.flyout-title{
+    font-size:.7rem;
+    font-weight:800;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding:8px 12px;
+    border-bottom:1px solid #f1f5f9;
+    margin-bottom:4px;
+}
+
+.form-grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:18px;
+}
+.page-section{animation:pageIn .18s ease}
+@keyframes pageIn{
+    from{opacity:.3;transform:translateY(3px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@media (max-width:991.98px){
+    .sidebar{position:relative;min-height:auto}
+    .flyout-panel{position:absolute;left:100%;top:0}
+}
+@media (max-width:767.98px){
+    main{padding-left:14px!important;padding-right:14px!important}
+    .form-grid-2{grid-template-columns:1fr}
+    .flyout-panel{
+        position:static;
+        width:auto;
+        margin:4px 0 8px 10px;
+        box-shadow:none;
+    }
+    .sidebar .nav-link:hover,.sidebar .nav-link.active{transform:none}
+}
+@media print{
+    body *{visibility:hidden}
+    #modalQR,#modalQR *{visibility:visible}
+    #modalQR{
+        position:fixe:fixed
+        left:50%;
+        top:20%;
+        transform:translate(-50%,-20%);
+        width:100%;
+        border:none!important;
+        box-shadow:none!important;
+    }
+    .modal-footer,.btn-close{display:none!important}
+}
